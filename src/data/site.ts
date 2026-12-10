@@ -22,6 +22,7 @@ export const SOCIAL_LINKS = [
   { name: "Instagram", href: "https://www.instagram.com/bigthingsdecoration" },
   { name: "Facebook", href: "https://www.facebook.com/BigThingsDecorations" },
   { name: "LinkedIn", href: "https://www.linkedin.com/company/big-things-decoration" },
+  { name: "TikTok", href: "https://www.tiktok.com/@bigthings.decorati" },
 ] as const;
 
 /** Absolute URL for canonical / og:url. */

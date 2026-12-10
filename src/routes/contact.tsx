@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Mail, Phone, MapPin, Loader2, CheckCircle2, Instagram, Facebook, Linkedin } from "lucide-react";
+import { TikTok } from "@/components/icons/tiktok";
 import { PageShell } from "@/components/page-shell";
 import { CONTACT, SOCIAL_LINKS, abs } from "@/data/site";
 import { Button } from "@/components/ui/button";
@@ -27,7 +28,7 @@ export const Route = createFileRoute("/contact")({
   component: Contact,
 });
 
-const socialIcons = { Instagram, Facebook, LinkedIn: Linkedin };
+const socialIcons = { Instagram, Facebook, LinkedIn: Linkedin, TikTok };
 
 function Contact() {
   const t = useT();

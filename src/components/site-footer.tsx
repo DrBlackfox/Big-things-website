@@ -3,9 +3,10 @@ import { Mail, Phone, MapPin, Instagram, Facebook, Linkedin } from "lucide-react
 import logo from "@/assets/logo.avif.asset.json";
 import { CONTACT, SOCIAL_LINKS } from "@/data/site";
 import { Button } from "@/components/ui/button";
+import { TikTok } from "@/components/icons/tiktok";
 import { useT } from "@/lib/i18n";
 
-const socialIcons = { Instagram, Facebook, LinkedIn: Linkedin };
+const socialIcons = { Instagram, Facebook, LinkedIn: Linkedin, TikTok };
 
 export function SiteFooter() {
   const t = useT();
