@@ -20,14 +20,14 @@ export type CreationPhoto = {
 };
 
 export const creationVideos: CreationVideo[] = [
-  { playbackId: "6SaDw3RvkrTcXVxkArfP9UJlI5fWnhtYR01vvpzrWqmc", title: "Création", aspectRatio: "16/9" },
-  { playbackId: "bSzIMkrK2HeNBebSpn9hJjmFNkv79UiweDY7EHkHyrE", title: "XPENG", aspectRatio: "16/9" },
-  { playbackId: "vPpuOOoZ8igvYWw01EofqdneiavrhDBZEpXF3dXqTXgA", title: "XIAOMI", aspectRatio: "16/9" },
-  { playbackId: "TvsBeN02bWIY02O8XIohS3TlecXwFNWiLojt02CvpfDpz00", title: "Création", aspectRatio: "16/9" },
-  { playbackId: "2EOB1ojVewtjjK01ofwzuUiImE2EpVMaANgLQkfJ3DAU", title: "Création", aspectRatio: "16/9" },
-  { playbackId: "XdRNZVdixqp41ZRbUKN7MsvhkSWJu2300cMH1UUR5kPM", title: "Création", aspectRatio: "16/9" },
-  { playbackId: "MYDp7Sih7wTa28JR9yBHOSBmKdC2gMszaFP85OiEZ02c", title: "Création", aspectRatio: "16/9" },
-  { playbackId: "IubgCpjF8jeYDGwuUPliCoHE8kgQpAyg7o0133g00pvC8", title: "Création", aspectRatio: "16/9" },
+  { playbackId: "6SaDw3RvkrTcXVxkArfP9UJlI5fWnhtYR01vvpzrWqmc", title: "Nouveau showroom Genesis", aspectRatio: "16/9" },
+  { playbackId: "bSzIMkrK2HeNBebSpn9hJjmFNkv79UiweDY7EHkHyrE", title: "Showroom XPENG", aspectRatio: "16/9" },
+  { playbackId: "vPpuOOoZ8igvYWw01EofqdneiavrhDBZEpXF3dXqTXgA", title: "Événement Xiaomi Ooredoo", aspectRatio: "16/9" },
+  { playbackId: "TvsBeN02bWIY02O8XIohS3TlecXwFNWiLojt02CvpfDpz00", title: "Exposition ISEKI", aspectRatio: "16/9" },
+  { playbackId: "2EOB1ojVewtjjK01ofwzuUiImE2EpVMaANgLQkfJ3DAU", title: "Exposition Pépinière Nour", aspectRatio: "16/9" },
+  { playbackId: "XdRNZVdixqp41ZRbUKN7MsvhkSWJu2300cMH1UUR5kPM", title: "Intérieur du showroom XPENG", aspectRatio: "16/9" },
+  { playbackId: "MYDp7Sih7wTa28JR9yBHOSBmKdC2gMszaFP85OiEZ02c", title: "Intérieur du showroom XPENG", aspectRatio: "16/9" },
+  { playbackId: "IubgCpjF8jeYDGwuUPliCoHE8kgQpAyg7o0133g00pvC8", title: "Café U13C", aspectRatio: "16/9" },
   // Add more videos here as you upload them to Mux.
 ];
 
