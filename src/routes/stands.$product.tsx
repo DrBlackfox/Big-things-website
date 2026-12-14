@@ -4,6 +4,7 @@ import { abs } from "@/data/site";
 import { standProducts } from "@/data/stands-products";
 import { useT } from "@/lib/i18n";
 import { SEOHead } from "@/components/seo-head";
+import { GalleryPhotoButton, PhotoGallery } from "@/components/photo-gallery";
 
 export const Route = createFileRoute("/stands/$product")({
   loader: ({ params }) => {
@@ -56,6 +57,7 @@ function ProductNotFound() {
 function ProductPage() {
   const { product } = Route.useLoaderData();
   const t = useT();
+  const gallery = product.gallery ?? [];
 
   return (
     <PageShell background="dark">
@@ -97,19 +99,28 @@ function ProductPage() {
                 {t(product.description)}
               </p>
 
-              {product.gallery && product.gallery.length > 0 && (
-                <div className="mt-8 grid grid-cols-2 gap-3">
-                  {product.gallery.map((src: string, i: number) => (
-                    <img
-                      key={i}
-                      src={src}
-                      alt={`${t(product.title)} — ${i + 1}`}
-                      className="w-full h-auto"
-                      decoding="async"
-                      loading="lazy"
-                    />
-                  ))}
-                </div>
+              {gallery.length > 0 && (
+                <PhotoGallery
+                  photos={gallery.map((src, i) => ({
+                    src,
+                    alt: `${t(product.title)} — ${i + 1}`,
+                  }))}
+                >
+                  {(openPhoto) => (
+                    <div className="mt-8 grid grid-cols-2 gap-3">
+                      {gallery.map((src, i) => (
+                        <GalleryPhotoButton
+                          key={`${src}-${i}`}
+                          photo={{ src, alt: `${t(product.title)} — ${i + 1}` }}
+                          index={i}
+                          onOpen={openPhoto}
+                          className="block w-full text-left"
+                          imageClassName="h-auto w-full"
+                        />
+                      ))}
+                    </div>
+                  )}
+                </PhotoGallery>
               )}
 
               <Link

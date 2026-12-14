@@ -1,2 +1,4 @@
 - [x] Save the latest home photo in public/images and verify it loads.
 - [x] Reduce client logos to four compact rows and verify their order and visibility.
+- [x] Add one shared accessible lightbox to every photo gallery without changing layouts or images.
+- [x] Verify opening, looping, zoom, keyboard, overlay close, and mobile gestures in the preview.

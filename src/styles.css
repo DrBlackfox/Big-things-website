@@ -285,6 +285,39 @@ a[href*="lovable.dev"][target="_blank"],
   pointer-events: none !important;
 }
 
+/* Shared photo lightbox */
+.bigthings-lightbox .yarl__container {
+  background-color: color-mix(in srgb, var(--brand-charcoal) 94%, transparent);
+}
+
+.bigthings-lightbox .yarl__navigation_prev,
+.bigthings-lightbox .yarl__navigation_next {
+  width: 3rem;
+  height: 3rem;
+  margin: 0.5rem;
+  padding: 0.75rem;
+  border-radius: 9999px;
+  background-color: color-mix(in srgb, var(--brand-charcoal) 68%, transparent);
+}
+
+.bigthings-lightbox .yarl__toolbar .yarl__button {
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: 0.125rem;
+  padding: 0.625rem;
+  border-radius: 9999px;
+  background-color: color-mix(in srgb, var(--brand-charcoal) 68%, transparent);
+}
+
+.bigthings-lightbox .yarl__button:focus-visible {
+  outline: 2px solid var(--brand-orange);
+  outline-offset: 2px;
+}
+
+.bigthings-lightbox .yarl__counter {
+  color: var(--primary-foreground);
+}
+
 /* Clients marquee */
 @keyframes marquee-scroll {
   from { transform: translateX(0); }

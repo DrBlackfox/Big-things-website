@@ -4,6 +4,7 @@ import { MuxVideoCard } from "@/components/mux-video-card";
 import { abs } from "@/data/site";
 import { useT } from "@/lib/i18n";
 import { SEOHead } from "@/components/seo-head";
+import { GalleryPhotoButton, PhotoGallery } from "@/components/photo-gallery";
 import evenementielImg from "@/assets/evenementiel.webp.asset.json";
 import evt1 from "@/assets/evenementiel-1.jpg.asset.json";
 import evt2 from "@/assets/evenementiel-2.jpg.asset.json";
@@ -122,19 +123,22 @@ function EvenementielPage() {
             <h2 className="mb-6 text-2xl font-semibold uppercase tracking-wider text-white">
               {t("Photos")}
             </h2>
-            <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
-              {galleryPhotos.map((p) => (
-                <div key={p.src} className="aspect-square overflow-hidden rounded-lg bg-neutral-100">
-                  <img
-                    src={p.src}
-                    alt={p.alt}
-                    loading="lazy"
-                    decoding="async"
-                    className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
-                  />
+            <PhotoGallery photos={galleryPhotos}>
+              {(openPhoto) => (
+                <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
+                  {galleryPhotos.map((photo, index) => (
+                    <GalleryPhotoButton
+                      key={photo.src}
+                      photo={photo}
+                      index={index}
+                      onOpen={openPhoto}
+                      className="block aspect-square w-full rounded-lg bg-neutral-100"
+                      imageClassName="h-full w-full object-cover"
+                    />
+                  ))}
                 </div>
-              ))}
-            </div>
+              )}
+            </PhotoGallery>
           </section>
         )}
       </div>

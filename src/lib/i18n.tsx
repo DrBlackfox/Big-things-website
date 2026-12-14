@@ -74,6 +74,10 @@ const AR: Record<string, string> = {
   "Page en cours de préparation — les produits arrivent bientôt.": "الصفحة قيد التحضير — المنتجات قادمة قريبا.",
   "Précédent": "السابق",
   "Suivant": "التالي",
+  "Ouvrir la photo": "فتح الصورة",
+  "Fermer": "إغلاق",
+  "Agrandir": "تكبير",
+  "Réduire": "تصغير",
 
   // Home slides
   "Enseignes, caissons lumineux & affichage éclairé.": "لافتات وصناديق مضيئة وعرض مضاء.",

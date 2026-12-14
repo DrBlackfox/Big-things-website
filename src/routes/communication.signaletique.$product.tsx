@@ -4,6 +4,7 @@ import { abs } from "@/data/site";
 import { signaletiqueProducts } from "@/data/signaletique-products";
 import { useT } from "@/lib/i18n";
 import { SEOHead } from "@/components/seo-head";
+import { GalleryPhotoButton, PhotoGallery } from "@/components/photo-gallery";
 
 export const Route = createFileRoute("/communication/signaletique/$product")({
   loader: ({ params }) => {
@@ -112,18 +113,27 @@ function SignaletiqueProductPage() {
               <h2 className="text-xl md:text-2xl font-bold uppercase tracking-wide text-[color:var(--brand-orange)]">
                 {t("Galerie")}
               </h2>
-              <div className="mt-4 columns-2 md:columns-3 gap-5 [column-fill:_balance]">
-                {product.gallery.map((src: string, i: number) => (
-                  <img
-                    key={i}
-                    src={src}
-                    alt={`${t(product.title)} — ${i + 1}`}
-                    className="mb-5 w-full h-auto block break-inside-avoid"
-                    decoding="async"
-                    loading="lazy"
-                  />
-                ))}
-              </div>
+              <PhotoGallery
+                photos={product.gallery.map((src, i) => ({
+                  src,
+                  alt: `${t(product.title)} — ${i + 1}`,
+                }))}
+              >
+                {(openPhoto) => (
+                  <div className="mt-4 columns-2 md:columns-3 gap-5 [column-fill:_balance]">
+                    {product.gallery.map((src, i) => (
+                      <GalleryPhotoButton
+                        key={`${src}-${i}`}
+                        photo={{ src, alt: `${t(product.title)} — ${i + 1}` }}
+                        index={i}
+                        onOpen={openPhoto}
+                        className="mb-5 block w-full break-inside-avoid text-left"
+                        imageClassName="block h-auto w-full"
+                      />
+                    ))}
+                  </div>
+                )}
+              </PhotoGallery>
             </div>
           )}
         </div>

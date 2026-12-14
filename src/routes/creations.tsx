@@ -5,6 +5,7 @@ import { creationPhotos, creationVideos } from "@/data/creations";
 import { abs } from "@/data/site";
 import { useT } from "@/lib/i18n";
 import { SEOHead } from "@/components/seo-head";
+import { GalleryPhotoButton, PhotoGallery } from "@/components/photo-gallery";
 
 export const Route = createFileRoute("/creations")({
   head: () => ({
@@ -59,19 +60,22 @@ function CreationsPage() {
       {hasPhotos && (
         <section className="mx-auto max-w-6xl px-6 pb-24">
           <h2 className="mb-6 text-2xl font-semibold uppercase tracking-wider text-white">{t("Photos")}</h2>
-          <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
-            {creationPhotos.map((p) => (
-              <div key={p.src} className="aspect-square overflow-hidden rounded-lg bg-neutral-100">
-                <img
-                  src={p.src}
-                  alt={p.alt}
-                  loading="lazy"
-                  decoding="async"
-                  className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
-                />
+          <PhotoGallery photos={creationPhotos}>
+            {(openPhoto) => (
+              <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
+                {creationPhotos.map((photo, index) => (
+                  <GalleryPhotoButton
+                    key={photo.src}
+                    photo={photo}
+                    index={index}
+                    onOpen={openPhoto}
+                    className="block aspect-square w-full rounded-lg bg-neutral-100"
+                    imageClassName="h-full w-full object-cover"
+                  />
+                ))}
               </div>
-            ))}
-          </div>
+            )}
+          </PhotoGallery>
         </section>
       )}
 
